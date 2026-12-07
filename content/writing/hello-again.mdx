@@ -1,0 +1,45 @@
+import DonutPlanet from "@/components/DonutPlanet";
+
+export const metadata = {
+  title: "Hello, world (again)",
+  date: "2026-12-06",
+  summary: "A sample post showing what MDX can do here. Replace me.",
+  tags: ["meta"],
+  // Drafts show up in `npm run dev` but never in production.
+  draft: true,
+};
+
+This is a **sample post**. It's a draft, so it only shows up locally. Rewrite it or delete it.
+
+<Callout emoji="🍩">
+  Posts are `.mdx` files in `content/writing/`. Put a `metadata` export at the top and write Markdown underneath.
+</Callout>
+
+## You can drop in real components
+
+Here's the donut planet from the homepage, imported right into this post. Go ahead, take a bite.
+
+<div style={{ maxWidth: 280, margin: "0 auto" }}>
+  <DonutPlanet />
+</div>
+
+## Code blocks are highlighted at build time
+
+```ts title="content/writing/my-post.mdx"
+export const metadata = {
+  title: "My post",
+  date: "2026-12-06",
+  summary: "One line for the list.",
+  substack: "https://…", // optional: link to the Substack version
+};
+```
+
+## And all the normal Markdown stuff
+
+- Lists like this
+- Tables, footnotes, [links](https://github.com/Brodypen)
+- > Quotes, too
+
+---
+
+That's it. Happy writing.
