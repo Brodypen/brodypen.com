@@ -1,0 +1,28 @@
+export const metadata = {
+  title: "Putting Claude and Codex limits on stream",
+  date: "2026-12-14",
+  summary: "How I got four numbers into OBS without showing my account dashboard.",
+  tags: ["OBS", "Python", "T3 Code"],
+};
+
+I wanted chat to see how close I was to running out of Claude or Codex usage. Sharing a whole account page for four numbers felt like a bad trade.
+
+The useful part was already on my Mac. T3 Code caches a five-hour and a weekly percentage for each provider. That meant I could build the overlay without a server or a second login.
+
+## A tiny file between two apps
+
+A Python script reads the two caches and writes a snapshot next to an HTML file. OBS opens the HTML as a local Browser Source. The only things crossing that boundary are percentages and timestamps.
+
+The script writes a temporary file first, then swaps it into place. If OBS refreshes midway through a write, it still gets a complete snapshot. If nothing changed, the script leaves the file alone.
+
+## The clock that confused me
+
+The panel said “T3 checked 2 min ago” even though it refreshed every ten seconds. Three clocks were running.
+
+- T3 checked the providers about every five minutes on my machine.
+- The exporter looked for new data every fifteen seconds.
+- The browser source read the snapshot every ten seconds.
+
+Refreshing OBS faster would just show the same numbers more often. So the panel shows the age of the older provider check and flags stale data after fifteen minutes. Once a limit resets, the meter shows a dash until a fresh reading arrives. A zero would pretend we knew something we didn’t.
+
+[Get the overlay and setup instructions on GitHub](https://github.com/Brodypen/t3-obs-usage-overlay).

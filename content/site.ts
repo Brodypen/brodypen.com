@@ -10,6 +10,10 @@ export const site = {
   links: {
     github: "https://github.com/Brodypen",
     linkedin: "https://www.linkedin.com/in/brodypen/",
+    twitch: "https://www.twitch.tv/heyo_broski",
+    youtube: "https://www.youtube.com/@BroskiDev",
+    instagram: "https://www.instagram.com/thebroskidev/",
+    threads: "https://www.threads.com/@thebroskidev",
     // Add your Substack URL to show the "also on Substack" link in Writing.
     substack: "",
   },
@@ -17,8 +21,8 @@ export const site = {
     status: "Taking on freelance websites",
     // Two sentences, no buzzwords. Rewrite freely.
     intro: [
-      "I write software for a living and build websites for people on the side.",
-      "I like space, donuts, and making things on the internet that feel a little bit alive.",
+      "Brody Pen is a software engineer from Houston working at Meta.",
+      "Explore open-source tools, websites and notes from live coding sessions.",
     ],
   },
   contact: {
@@ -42,7 +46,7 @@ export const work: Work[] = [
     company: "Meta",
     role: "Software Engineer",
     dates: "Jul 2025 – now",
-    blurb: "💳 FinTech Billing.",
+    blurb: "I work on billing systems for Meta’s financial products.",
     tags: ["TypeScript", "React"],
     color: "accent-3",
   },
@@ -50,7 +54,7 @@ export const work: Work[] = [
     company: "NASA",
     role: "Software Engineer Intern",
     dates: "Aug – Dec 2024",
-    blurb: "🚀 Space things.",
+    blurb: "Software engineering internship using C# and .NET.",
     tags: ["C#", ".NET"],
     color: "accent-2",
   },
@@ -58,7 +62,7 @@ export const work: Work[] = [
     company: "JPMorganChase",
     role: "Software Engineer Intern",
     dates: "Jun – Aug 2024",
-    blurb: "🏦 Bank things.",
+    blurb: "Software engineering internship using Java and Spring Boot.",
     tags: ["Java", "Spring Boot"],
     color: "accent-4",
   },
@@ -66,7 +70,7 @@ export const work: Work[] = [
     company: "University of Houston",
     role: "Computer Science Tutor",
     dates: "Aug 2023 – Dec 2024",
-    blurb: "🍎 Helped students debug their way through intro programming, data structures and computer architecture.",
+    blurb: "Tutored more than 50 students in programming and data structures.",
     tags: ["Python", "C++"],
     color: "accent",
   },
@@ -91,9 +95,13 @@ export const hackathons: Hackathon[] = [
     event: "RiceHack",
     date: "2024",
     project: "ClassBridge",
-    blurb: "A phone app that teaches financial literacy to families from low-income backgrounds, in English and Spanish.",
+    blurb:
+      "A phone app that teaches financial literacy to families from low-income backgrounds, in English and Spanish.",
     links: [
-      { label: "Devpost", href: "https://devpost.com/software/classbridge-x1dzw9" },
+      {
+        label: "Devpost",
+        href: "https://devpost.com/software/classbridge-x1dzw9",
+      },
       { label: "Code", href: "https://github.com/Brodypen/ClassBridge" },
     ],
   },
@@ -101,7 +109,8 @@ export const hackathons: Hackathon[] = [
     event: "hackMISSO",
     date: "2024",
     project: "GitStudy",
-    blurb: "A study-group platform: make or join a group, share resources, build things together.",
+    blurb:
+      "A study-group platform: make or join a group, share resources, build things together.",
     links: [
       { label: "Live", href: "https://git-study-self.vercel.app" },
       { label: "Code", href: "https://github.com/Brodypen/GitStudy" },
@@ -111,42 +120,58 @@ export const hackathons: Hackathon[] = [
     event: "JPMorganChase Code for Good",
     date: "2023",
     project: "CanCare matching",
-    blurb: "24 sleepless hours building a better intake form and ML matching to pair cancer patients with the right volunteers.",
+    blurb:
+      "24 sleepless hours building a better intake form and ML matching to pair cancer patients with the right volunteers.",
   },
 ];
 
-export const community = ["CougarCS Webmaster", "CSGirls mentor", "CS tutor at UH"];
+export const community = [
+  "CougarCS Webmaster",
+  "CSGirls mentor",
+  "CS tutor at UH",
+];
 
-export type Project = {
-  name: string;
-  blurb: string;
-  tags: string[];
-  href?: string;
-  planet: [string, string]; // two CSS colors for the little planet art
-  ringed?: boolean;
-};
+export const projects = [
+  {
+    name: "T3 OBS Overlay",
+    art: "overlay",
+    blurb:
+      "A local OBS overlay that shows Claude and Codex limits on stream without sharing your account dashboard.",
+    tags: ["Python", "JavaScript", "OBS"],
+    href: site.links.github + "/t3-obs-usage-overlay",
+  },
+  {
+    name: "GitStudy",
+    art: "gitstudy",
+    blurb:
+      "A place for students to find a study group, trade resources and work on projects together. Built at hackMISSO.",
+    tags: ["Next.js", "TypeScript"],
+    href: site.links.github + "/GitStudy",
+  },
+  {
+    name: "CougarCS Admin Portal",
+    art: "cougar",
+    blurb:
+      "I led a team of eight students building a membership dashboard for our computer science club.",
+    tags: ["React", "TypeScript", "Supabase"],
+    href: site.links.github + "/CougarCS-AdminPortal",
+  },
+];
 
-// Starter list. Swap in your own whenever.
-export const projects: Project[] = [
-  {
-    name: "Stasis",
-    blurb: "A psychological horror game on an abandoned space station. I built the alien's animations, the stealth and resource systems, and the puzzles.",
-    tags: ["C#", "Game dev"],
-    planet: ["#7cd8ff", "#3b2f86"],
-    ringed: true,
-  },
-  {
-    name: "86 Neurons",
-    blurb: "A collection of TILs: small things I learned, written down so I don't forget them.",
-    tags: ["TypeScript", "Next.js"],
-    href: "https://86billionneurons.com/",
-    planet: ["#ffb547", "#d2457a"],
-  },
-  {
-    name: "Better Pomodoro",
-    blurb: "A friendlier pomodoro timer for staying on task.",
-    tags: ["TypeScript", "React"],
-    href: "https://better-pomodoro.vercel.app",
-    planet: ["#ff8fb8", "#8a3fd1"],
-  },
+export const moreProjects = [
+  [
+    "86 Neurons",
+    "A notebook for the little things I learn while coding.",
+    "86neurons",
+  ],
+  [
+    "Better Pomodoro",
+    "A timer for alternating focused work and breaks.",
+    "better_pomodoro",
+  ],
+  [
+    "Claude Video Skills",
+    "Community workflows for editing video with Claude Code.",
+    "claude-video-skills",
+  ],
 ];
